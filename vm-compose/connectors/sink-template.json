@@ -1,0 +1,13 @@
+{
+  "name": "snk-PIPELINE",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "topics": "shift.public.events_PIPELINE",
+    "connection.url": "jdbc:postgresql://pg-sink:5432/sink_db",
+    "connection.username": "${PG_USER}",
+    "connection.password": "${PG_PASSWORD}",
+    "dialect.name": "PostgreSQL",
+    "table.name.format": "sink_events_PIPELINE",
+    "insert.mode": "insert"
+  }
+}

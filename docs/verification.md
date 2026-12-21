@@ -7,3 +7,9 @@
 - Local Go toolchain is `go1.22.2` (`go.mod` pinned to `1.22`).
 - `make check` passed `go vet ./...` and all 4 tests in `internal/integrity` (`0.009s`).
 - Dry-run generator (`-pipeline a -rate 20 -count 5 -dry-run`) and verifier (2/2 matching events, clean JSON output) both passed.
+
+## Stage 2: VM-Style Baseline (LOCAL COMPOSE)
+- Pulled quay.io/debezium/connect:3.7.1.Final (755 MB, ~2916s) and started kafka-kraft, pg-source, pg-sink, and kafka-connect-vm.
+- Added dialect.name=PostgreSQL to vm-compose/connectors/sink-template.json after initial JdbcSinkConnector tasks failed Hibernate dialect detection.
+- Restarted pg-sink after its initial shutdown exit (1) and verified all six connectors (src-a/b/c, snk-a/b/c) and tasks in RUNNING state.
+- Ran 3 end-to-end integrity checks (runs 7, 8, 9) across pipelines a, b, and c: SourceCount=2, SinkCount=2, Lost=null, Duplicates=null, OutOfOrderKey=null.

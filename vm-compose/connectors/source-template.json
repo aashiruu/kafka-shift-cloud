@@ -1,0 +1,16 @@
+{
+  "name": "src-PIPELINE",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "pg-source",
+    "database.port": "5432",
+    "database.user": "${PG_USER}",
+    "database.password": "${PG_PASSWORD}",
+    "database.dbname": "source_db",
+    "topic.prefix": "shift",
+    "table.include.list": "public.events_PIPELINE",
+    "publication.name": "dbz_pub_PIPELINE",
+    "slot.name": "dbz_slot_PIPELINE",
+    "plugin.name": "pgoutput"
+  }
+}

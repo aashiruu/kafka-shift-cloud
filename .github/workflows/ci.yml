@@ -15,5 +15,15 @@ jobs:
         run: shellcheck scripts/*.sh
       - name: YAML lint
         run: yamllint -d relaxed .github/workflows gitops
+      - name: Install kubeconform
+        run: |
+          curl -sSL -o /tmp/kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
+          rm -f /tmp/kubeconform /tmp/kubeconform.tar.gz
       - name: Kubeconform manifest check
-        run: kubeconform -strict -skip Kafka,KafkaConnect,KafkaConnector,Application gitops/
+        run: |
+          kubeconform -strict \
+            -skip Kafka,KafkaConnect,KafkaConnector,Application \
+            gitops/

@@ -7,11 +7,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version: '1.22'
       - name: Go vet and tests
         if: hashFiles('go.mod') != ''
-        run: go vet ./... && go test ./...
+        run: GOTOOLCHAIN=local go vet ./... && GOTOOLCHAIN=local go test ./...
       - name: Shellcheck
         run: shellcheck scripts/*.sh
       - name: YAML lint
-        run: yamllint -d relaxed .github/workflows
+        run: yamllint -d relaxed .github/workflows gitops
+      - name: Kubeconform manifest check
+        run: kubeconform -strict -skip Kafka,KafkaConnect,KafkaConnector,Application gitops/

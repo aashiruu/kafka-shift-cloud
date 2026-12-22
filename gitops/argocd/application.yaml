@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kafka-shift-gitops
+  namespace: argocd
+  labels:
+    project: kafka-shift
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/aashiruu/kafka-shift-cloud.git
+    targetRevision: main
+    path: gitops/overlays/pipelines
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kafka-shift
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

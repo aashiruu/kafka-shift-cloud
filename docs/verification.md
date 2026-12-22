@@ -13,3 +13,6 @@
 - Added dialect.name=PostgreSQL to vm-compose/connectors/sink-template.json after initial JdbcSinkConnector tasks failed Hibernate dialect detection.
 - Restarted pg-sink after its initial shutdown exit (1) and verified all six connectors (src-a/b/c, snk-a/b/c) and tasks in RUNNING state.
 - Ran 3 end-to-end integrity checks (runs 7, 8, 9) across pipelines a, b, and c: SourceCount=2, SinkCount=2, Lost=null, Duplicates=null, OutOfOrderKey=null.
+
+## Stage 4: GitOps Manifests Scaffolded (PENDING CLUSTER APPLY)
+- Added Strimzi base/pipeline manifests and Argo CD Application under gitops/ plus kubeconform CI validation (skipping CRD kinds until schemas are vendored).

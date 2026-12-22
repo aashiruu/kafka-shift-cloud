@@ -11,3 +11,6 @@
 
 ## Stage 4: GitOps Strimzi and Argo CD Scaffold
 - Declarative Kafka, KafkaConnect, KafkaConnector, and Argo CD Application manifests move O1-O4 changes into Git commits and self-healing reconciliation, at the cost of controller sync lag and CRD compatibility checks.
+
+## Stage 4: CI Schema Validation Without Vendored CRDs
+- Skipping Strimzi and Argo CD CRD kinds in kubeconform keeps CI green without vendoring external schemas, at the cost of not catching CRD-specific field typos until cluster apply.

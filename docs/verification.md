@@ -16,3 +16,7 @@
 
 ## Stage 4: GitOps Manifests Scaffolded (PENDING CLUSTER APPLY)
 - Added Strimzi base/pipeline manifests and Argo CD Application under gitops/ plus kubeconform CI validation (skipping CRD kinds until schemas are vendored).
+
+## Stage 4: CI Kubeconform and YAML Lint Fix (LOCAL COMPOSE + GitHub Actions)
+- Installed kubeconform in /usr/local/bin/kubeconform on the local host and verified kubeconform -strict -skip Kafka,KafkaConnect,KafkaConnector,Application gitops/ exited 0.
+- Updated .github/workflows/ci.yml to install kubeconform on the runner, wrap the manifest check line to satisfy yamllint line-length, and confirmed the CI workflow passed.

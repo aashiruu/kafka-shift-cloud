@@ -14,3 +14,6 @@
 
 ## Stage 4: CI Schema Validation Without Vendored CRDs
 - Skipping Strimzi and Argo CD CRD kinds in kubeconform keeps CI green without vendoring external schemas, at the cost of not catching CRD-specific field typos until cluster apply.
+
+## Stage 5: Strimzi Connect Image vs Debezium Plugins
+- Using quay.io/strimzi/kafka:1.4.0-kafka-4.3.2 satisfies Strimzi KafkaConnect startup on kind-kafka-shift, at the cost of missing Debezium and JDBC connector jars unless packaged into a custom image.

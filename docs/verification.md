@@ -20,3 +20,11 @@
 ## Stage 4: CI Kubeconform and YAML Lint Fix (LOCAL COMPOSE + GitHub Actions)
 - Installed kubeconform in /usr/local/bin/kubeconform on the local host and verified kubeconform -strict -skip Kafka,KafkaConnect,KafkaConnector,Application gitops/ exited 0.
 - Updated .github/workflows/ci.yml to install kubeconform on the runner, wrap the manifest check line to satisfy yamllint line-length, and confirmed the CI workflow passed.
+
+## Stage 5: Operator Probe Timeout and Strimzi v1 Schema Migration (kind-kafka-shift)
+- Identified liveness probe timeout (1s) causing CrashLoopBackOff restarts on strimzi-cluster-operator.
+- Migrated kafka-kraft.yaml (with KafkaNodePool dual-role) and kafka-connect.yaml (camelCase storage topics) to kafka.strimzi.io/v1.
+
+## Stage 5: KafkaConnect Ready on kind-kafka-shift
+- Recreating KafkaConnect with quay.io/strimzi/kafka:1.4.0-kafka-4.3.2 cleared the stale StrimziPodSet image after operator reconciliation.
+- Verified kafka-shift-connect-connect-0 at 1/1 Ready (0 restarts) and KafkaConnect status Ready (generation 1, observedGeneration 1).

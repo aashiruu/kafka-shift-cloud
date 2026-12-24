@@ -25,5 +25,5 @@ jobs:
       - name: Kubeconform manifest check
         run: |
           kubeconform -strict \
-            -skip Kafka,KafkaConnect,KafkaConnector,Application \
+            -skip Kafka,KafkaConnect,KafkaConnector,KafkaNodePool,Application \
             gitops/

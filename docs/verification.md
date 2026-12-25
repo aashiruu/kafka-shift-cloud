@@ -28,3 +28,7 @@
 ## Stage 5: KafkaConnect Ready on kind-kafka-shift
 - Recreating KafkaConnect with quay.io/strimzi/kafka:1.4.0-kafka-4.3.2 cleared the stale StrimziPodSet image after operator reconciliation.
 - Verified kafka-shift-connect-connect-0 at 1/1 Ready (0 restarts) and KafkaConnect status Ready (generation 1, observedGeneration 1).
+
+## Stage 5: LOCAL KIND Teardown After Resource Exhaustion
+- Deleted kind-kafka-shift cluster after Connect hit exitCode 137 (15 restarts), etcdserver timed out, and Argo CD dex-server/redis hit ImagePullBackOff on a 3.8GiB WSL2 host.
+- Verified docker ps -a is empty and available memory returned to 3.1Gi before moving to CLOUD (aws, us-east-1).

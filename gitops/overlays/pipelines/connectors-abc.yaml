@@ -6,6 +6,7 @@ metadata:
   labels:
     project: kafka-shift
     pipeline: a
+    strimzi.io/cluster: kafka-shift-connect
 spec:
   class: io.debezium.connector.postgresql.PostgresConnector
   tasksMax: 1
@@ -13,8 +14,11 @@ spec:
     database.hostname: pg-source
     database.port: "5432"
     database.dbname: source_db
+    database.user: dbz_user
+    database.password: dbz_password
     topic.prefix: shift
     table.include.list: public.events_a
     publication.name: dbz_pub_a
     slot.name: dbz_slot_a
     plugin.name: pgoutput
+    tombstones.on.delete: "false"

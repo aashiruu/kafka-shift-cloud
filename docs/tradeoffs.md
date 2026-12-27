@@ -21,3 +21,7 @@
 ## Stage 5: AWS Instance Cap (CLOUD, aws, us-east-1)
 - Capped at 1 x t3.large (2 vCPU, 8 GiB RAM, 40 GiB gp3, instance i-0a3dc8e25ab8a6439, vpc-0e27bebf92b135168, sg-0962129c2d69babda) tagged project=kafka-shift under the USD 30 monthly budget with alerts at 50%, 80%, and 100% to hashokiki@gmail.com.
 - Explicit JVM heap limits stay enabled so Strimzi, KRaft Kafka, Connect, and Argo CD fit within 8 GiB RAM without heavy swap.
+
+## Stage 4/5: Single Namespace & Shared Connect on CLOUD (aws, us-east-1)
+- Kept src-a in kafka-shift with the shared kafka-shift-connect worker instead of one namespace per pipeline to stay inside 7.6 GiB RAM on 1 x t3.large and avoid extra broker/JVM duplication.
+- Trade-off: weaker blast-radius isolation than per-pipeline namespaces, accepted here as a documented scope constraint.

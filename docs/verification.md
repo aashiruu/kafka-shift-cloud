@@ -32,3 +32,8 @@
 ## Stage 5: LOCAL KIND Teardown After Resource Exhaustion
 - Deleted kind-kafka-shift cluster after Connect hit exitCode 137 (15 restarts), etcdserver timed out, and Argo CD dex-server/redis hit ImagePullBackOff on a 3.8GiB WSL2 host.
 - Verified docker ps -a is empty and available memory returned to 3.1Gi before moving to CLOUD (aws, us-east-1).
+
+## Stage 5: CLOUD (aws, us-east-1) GitOps & Live CDC Smoke Test
+- Host: 1 x t3.large (i-0a3dc8e25ab8a6439, 7.6 GiB RAM, 0B swap), k3s v1.37.4+k3s1, Strimzi 1.4.0 (Kafka 4.3.2), Argo CD v3.6.7, custom image localhost/kafka-shift-connect:1.4.0-debezium-3.7.1.
+- GitOps sync: pushed commit ba0b4c2 adding strimzi.io/cluster: kafka-shift-connect and pg-source credentials to gitops/overlays/pipelines/connectors-abc.yaml; kafka-shift-gitops synced and src-a reached Ready with connector and task 0 RUNNING.
+- CDC proof: shift.public.events_a emitted cloud-smoke-1 (snapshot=first, op=r), cloud-smoke-2 (snapshot=last, op=r), and cloud-smoke-3 (snapshot=false, op=c, txId=749, lsn=26832880).

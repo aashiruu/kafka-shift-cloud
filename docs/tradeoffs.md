@@ -17,3 +17,7 @@
 
 ## Stage 5: Strimzi Connect Image vs Debezium Plugins
 - Using quay.io/strimzi/kafka:1.4.0-kafka-4.3.2 satisfies Strimzi KafkaConnect startup on kind-kafka-shift, at the cost of missing Debezium and JDBC connector jars unless packaged into a custom image.
+
+## Stage 5: AWS Instance Cap (CLOUD, aws, us-east-1)
+- Capped at 1 x t3.large (2 vCPU, 8 GiB RAM, 40 GiB gp3, instance i-0a3dc8e25ab8a6439, vpc-0e27bebf92b135168, sg-0962129c2d69babda) tagged project=kafka-shift under the USD 30 monthly budget with alerts at 50%, 80%, and 100% to hashokiki@gmail.com.
+- Explicit JVM heap limits stay enabled so Strimzi, KRaft Kafka, Connect, and Argo CD fit within 8 GiB RAM without heavy swap.

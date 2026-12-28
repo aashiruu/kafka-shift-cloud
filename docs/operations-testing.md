@@ -40,3 +40,13 @@ Target label: `CLOUD (aws, us-east-1)` via Docker Compose REST API (`http://loca
 - F1 (pod delete): replacement pod kafka-shift-connect-connect-0 (10.42.0.22) reached Ready with src-a connector and task 0 RUNNING. Prior 2055 ms reading is excluded as a valid recovery time due to the terminating-pod race (exit 137).
 - F2 (REST drift): direct PUT to /connectors/src-a/config failed with exit code 22; tombstones.on.delete remained false before and after refresh. Contained at the Connect/Strimzi API boundary; not a measured Argo CD selfHeal revert.
 - F3 (invalid config): rejected at Kubernetes API admission (tasksMax=-1 below minimum 1); src-a remained Ready.
+
+### Stage 5 O2/O3 and F1 Runs (CLOUD (aws, us-east-1))
+- Primary N=10 set: /tmp/stage5-o2-o3-f1-20261227T114242Z.jsonl
+  - F1 (cloud-F1-clean-01): 67832 ms, state=RUNNING.
+  - O2 (10 runs, live-patch track): 10/10 rc=0, min 677 ms, median 913 ms, max 1872 ms.
+  - O3 (10 runs, manual rolling update): 10/10 rc=0, min 330071 ms, median 332207 ms, max 334591 ms.
+- Secondary set (interrupted at O3-04): /tmp/stage5-o2-o3-f1-20261228T140137Z.jsonl
+  - F1 (cloud-F1-clean-01): 76796 ms, state=RUNNING.
+  - O2 (10 runs): min 806 ms, median 1275 ms, max 120636 ms (runs 07 and 09 hit wait timeouts masked by || true).
+  - O3 (4 runs before interrupt): min 328674 ms, median 331355 ms, max 376246 ms.

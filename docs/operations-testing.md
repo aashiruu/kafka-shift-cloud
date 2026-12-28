@@ -50,3 +50,6 @@ Target label: `CLOUD (aws, us-east-1)` via Docker Compose REST API (`http://loca
   - F1 (cloud-F1-clean-01): 76796 ms, state=RUNNING.
   - O2 (10 runs): min 806 ms, median 1275 ms, max 120636 ms (runs 07 and 09 hit wait timeouts masked by || true).
   - O3 (4 runs before interrupt): min 328674 ms, median 331355 ms, max 376246 ms.
+
+### Stage 7 Billed Cost (CLOUD (aws, us-east-1), December 2026)
+- Estimated total: USD 1.35 overview / USD 1.28 service breakdown (EC2-Instances USD 1.15, VPC USD 0.07, EC2-Other USD 0.05, Payment Cryptography USD 0.01).

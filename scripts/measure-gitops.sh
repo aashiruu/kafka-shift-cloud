@@ -179,11 +179,13 @@ for i in $(seq 1 "$RUNS"); do
   commit_sha=""
   b_before=0 b_after=0 c_before=0 c_after=0
   b_state="SKIP" c_state="SKIP"
+  state_file="$(mktemp)"
+  record_kv() { printf '%s=%s\n' "$1" "$2" >> "$state_file"; }
 
   set +e
   (
     set -euo pipefail
-    phase="git-commit"
+    phase="git-commit"; record_kv phase "$phase"
     case "$OP" in
       O1) desired="true" ;;
       O4) desired="false" ;;
@@ -194,11 +196,11 @@ for i in $(seq 1 "$RUNS"); do
       git add "$CONNECTOR_FILE"
       git commit -m "perf(${OP,,}): set tombstones.on.delete=${desired} [${run_id}]"
       git push origin main
-      commit_sha="$(git rev-parse HEAD)"
+      commit_sha="$(git rev-parse HEAD)"; record_kv commit_sha "$commit_sha"
     else
       commit_sha="$(git rev-parse HEAD)"
-      b_before="$(topic_message_count shift.public.events_b)"
-      c_before="$(topic_message_count shift.public.events_c)"
+      b_before="$(topic_message_count shift.public.events_b)"; record_kv b_before "$b_before"
+      c_before="$(topic_message_count shift.public.events_c)"; record_kv c_before "$c_before"
       insert_probe "events_b" "${run_id}-b-before"
       insert_probe "events_c" "${run_id}-c-before"
       old_uid="$(kubectl get pod "$CONNECT_POD" -n "$NAMESPACE" -o jsonpath='{.metadata.uid}')"
@@ -217,7 +219,7 @@ for i in $(seq 1 "$RUNS"); do
     if [ "$OP" = "O1" ] || [ "$OP" = "O4" ]; then
       wait_for_argocd_rev "$commit_sha"
     fi
-    t_argocd="$(now_ms)"
+    t_argocd="$(now_ms)"; record_kv t_argocd "$t_argocd"
 
     phase="operator-reconcile"
     if [ "$OP" = "O3" ]; then
@@ -227,7 +229,7 @@ for i in $(seq 1 "$RUNS"); do
     else
       kubectl wait --for=condition=Ready kafkaconnector/src-a -n "$NAMESPACE" --timeout="${READY_TIMEOUT_S}s"
     fi
-    t_operator="$(now_ms)"
+    t_operator="$(now_ms)"; record_kv t_operator "$t_operator"
 
     phase="sink-probe"
     insert_probe "events_a" "${run_id}-a-probe"
@@ -236,17 +238,34 @@ for i in $(seq 1 "$RUNS"); do
     if [ "$OP" = "O3" ]; then
       insert_probe "events_b" "${run_id}-b-after"
       insert_probe "events_c" "${run_id}-c-after"
-      b_state="$(kubectl exec -n "$NAMESPACE" "$CONNECT_POD" -- curl -sf http://localhost:8083/connectors/src-b/status | jq -r '.connector.state')"
-      c_state="$(kubectl exec -n "$NAMESPACE" "$CONNECT_POD" -- curl -sf http://localhost:8083/connectors/src-c/status | jq -r '.connector.state')"
+      b_state="$(kubectl exec -n "$NAMESPACE" "$CONNECT_POD" -- curl -sf http://localhost:8083/connectors/src-b/status | jq -r '.connector.state')"; record_kv b_state "$b_state"
+      c_state="$(kubectl exec -n "$NAMESPACE" "$CONNECT_POD" -- curl -sf http://localhost:8083/connectors/src-c/status | jq -r '.connector.state')"; record_kv c_state "$c_state"
       [ "$b_state" = "RUNNING" ]
       [ "$c_state" = "RUNNING" ]
-      b_after="$(topic_message_count shift.public.events_b)"
-      c_after="$(topic_message_count shift.public.events_c)"
+      b_after="$(topic_message_count shift.public.events_b)"; record_kv b_after "$b_after"
+      c_after="$(topic_message_count shift.public.events_c)"; record_kv c_after "$c_after"
     fi
-    t_sink="$(now_ms)"
+    t_sink="$(now_ms)"; record_kv t_sink "$t_sink"
   )
   rc=$?
   set -e
+
+  while IFS='=' read -r k v; do
+    case "$k" in
+      phase) phase="$v" ;;
+      commit_sha) commit_sha="$v" ;;
+      t_argocd) t_argocd="$v" ;;
+      t_operator) t_operator="$v" ;;
+      t_sink) t_sink="$v" ;;
+      b_state) b_state="$v" ;;
+      c_state) c_state="$v" ;;
+      b_before) b_before="$v" ;;
+      b_after) b_after="$v" ;;
+      c_before) c_before="$v" ;;
+      c_after) c_after="$v" ;;
+    esac
+  done < "$state_file"
+  rm -f "$state_file"
 
   t_end="$(now_ms)"
   credit_after="$(cpu_credit_metric CPUCreditBalance)"

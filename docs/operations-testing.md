@@ -1,6 +1,5 @@
 # Operations Testing
 
-Pending Stage 3 and Stage 5 runs (`N >= 10` per operation, labeled `CLOUD (aws, us-east-1)`).
 # VM Style Runbook (O1 to O4)
 
 Target label: `CLOUD (aws, us-east-1)` via Docker Compose REST API (`http://localhost:8083`).

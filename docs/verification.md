@@ -34,11 +34,14 @@
 - Verified docker ps -a is empty and available memory returned to 3.1Gi before moving to CLOUD (aws, us-east-1).
 
 ## Stage 5: CLOUD (aws, us-east-1) GitOps & Live CDC Smoke Test
-- Host: 1 x t3.large (i-0a3dc8e25ab8a6439, 7.6 GiB RAM, 0B swap), k3s v1.37.4+k3s1, Strimzi 1.4.0 (Kafka 4.3.2), Argo CD v3.6.7, custom image localhost/kafka-shift-connect:1.4.0-debezium-3.7.1.
+- Host: 1 x t3.large (<terminated-instance>, 7.6 GiB RAM, 0B swap), k3s v1.37.4+k3s1, Strimzi 1.4.0 (Kafka 4.3.2), Argo CD v3.6.7, custom image localhost/kafka-shift-connect:1.4.0-debezium-3.7.1.
 - GitOps sync: pushed commit ba0b4c2 adding strimzi.io/cluster: kafka-shift-connect and pg-source credentials to gitops/overlays/pipelines/connectors-abc.yaml; kafka-shift-gitops synced and src-a reached Ready with connector and task 0 RUNNING.
 - CDC proof: shift.public.events_a emitted cloud-smoke-1 (snapshot=first, op=r), cloud-smoke-2 (snapshot=last, op=r), and cloud-smoke-3 (snapshot=false, op=c, txId=749, lsn=26832880).
 
 ## Stage 8: CLOUD (aws, us-east-1) Teardown & Billing Proof
-- Instance i-0a3dc8e25ab8a6439 state: terminated; volume vol-0f1e6611275cee005 detached/cleaned with instance; orphan-check-cloud.sh returned empty.
-- Security group sg-0962129c2d69babda deleted (Return: true).
+- Instance <terminated-instance> state: terminated; volume <terminated-volume> detached/cleaned with instance; orphan-check-cloud.sh returned empty.
+- Security group <redacted-sg> deleted (Return: true).
 - December 2026 AWS Cost Explorer estimate (UTC): $1.35 total overview, $1.28 service breakdown (EC2-Instances $1.15, VPC $0.07, EC2-Other $0.05, Payment Cryptography $0.01).
+
+## Log Retention Note (CLOUD (aws, us-east-1))
+- Earlier /tmp/stage5-*.jsonl artifacts resided on the terminated EC2 host and were not copied to this repository before teardown. Treat those prior runs as unverified in Git until new JSONL files are written to results/.
